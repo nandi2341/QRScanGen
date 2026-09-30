@@ -29,13 +29,39 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
   setTheme: (theme) => {
     set({ theme });
     SettingsRepository.setSetting('theme', theme);
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else if (theme === 'light') {
-      document.documentElement.classList.remove('dark');
-    } else {
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.classList.toggle('dark', prefersDark);
+    
+    // Remove existing matchMedia listener if any
+    if ((window as any)._systemThemeCleanup) {
+      (window as any)._systemThemeCleanup();
+      (window as any)._systemThemeCleanup = null;
+    }
+
+    const applyTheme = () => {
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else if (theme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        document.documentElement.classList.toggle('dark', mediaQuery.matches);
+      }
+    };
+
+    applyTheme();
+
+    if (theme === 'system') {
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      const listener = (e: MediaQueryListEvent) => {
+        document.documentElement.classList.toggle('dark', e.matches);
+      };
+      
+      if (mediaQuery.addEventListener) {
+        mediaQuery.addEventListener('change', listener);
+        (window as any)._systemThemeCleanup = () => mediaQuery.removeEventListener('change', listener);
+      } else {
+        mediaQuery.addListener(listener);
+        (window as any)._systemThemeCleanup = () => mediaQuery.removeListener(listener);
+      }
     }
   },
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useGeneratorStore } from '../../stores/useGeneratorStore';
-import { Palette, Layers, Image as ImageIcon } from 'lucide-react';
+import { Palette, Layers } from 'lucide-react';
+import { LogoManager } from './components/LogoManager';
 
 export const QrStylePicker: React.FC = () => {
   const { qrStyle, setQrStyle, contentType } = useGeneratorStore();
@@ -17,13 +18,13 @@ export const QrStylePicker: React.FC = () => {
     <div className="glass-panel p-5 rounded-3xl border border-slate-800 space-y-4 text-xs">
       <div className="flex items-center gap-2 text-cyan-400 font-bold">
         <Palette className="w-4 h-4" />
-        <span>QR Custom Styling & Aesthetics</span>
+        <span>Kustomisasi Estetika QR Code</span>
       </div>
 
       {/* Colors */}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         <div>
-          <label className="text-slate-400 font-medium block mb-1">Dots Color</label>
+          <label className="text-slate-400 font-medium block mb-1">Warna Pola (Dots)</label>
           <input
             type="color"
             value={qrStyle.dotsColor}
@@ -41,7 +42,7 @@ export const QrStylePicker: React.FC = () => {
           />
         </div>
         <div>
-          <label className="text-slate-400 font-medium block mb-1">Corner Frame</label>
+          <label className="text-slate-400 font-medium block mb-1">Warna Bingkai Sudut</label>
           <input
             type="color"
             value={qrStyle.cornersSquareColor}
@@ -55,7 +56,7 @@ export const QrStylePicker: React.FC = () => {
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label className="text-slate-400 font-medium block mb-1 flex items-center gap-1">
-            <Layers className="w-3.5 h-3.5" /> Dots Pattern
+            <Layers className="w-3.5 h-3.5" /> Bentuk Pola
           </label>
           <select
             value={qrStyle.dotsType}
@@ -71,7 +72,7 @@ export const QrStylePicker: React.FC = () => {
         </div>
 
         <div>
-          <label className="text-slate-400 font-medium block mb-1">Corner Frames</label>
+          <label className="text-slate-400 font-medium block mb-1">Bentuk Sudut</label>
           <select
             value={qrStyle.cornersSquareType}
             onChange={(e) => setQrStyle({ cornersSquareType: e.target.value as unknown as typeof qrStyle.cornersSquareType })}
@@ -86,35 +87,26 @@ export const QrStylePicker: React.FC = () => {
         </div>
       </div>
 
-      {/* Logo Overlay & Error Correction */}
-      <div className="grid grid-cols-2 gap-3 pt-2">
-        <div>
-          <label className="text-slate-400 font-medium block mb-1 flex items-center gap-1">
-            <ImageIcon className="w-3.5 h-3.5" /> Center Logo Image URL
-          </label>
-          <input
-            type="text"
-            placeholder="https://..."
-            value={qrStyle.logoUrl || ''}
-            onChange={(e) => setQrStyle({ logoUrl: e.target.value })}
-            className="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-xl px-2.5 py-1.5 focus:outline-none"
-          />
-        </div>
+      {/* Error Correction Level */}
+      <div>
+        <label className="text-slate-400 font-medium block mb-1">Level Koreksi Error (ECC)</label>
+        <select
+          value={qrStyle.errorCorrectionLevel}
+          onChange={(e) => setQrStyle({ errorCorrectionLevel: e.target.value as 'L' | 'M' | 'Q' | 'H' })}
+          className="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-xl px-2.5 py-1.5 focus:outline-none"
+        >
+          <option value="L">L (7% Recovery)</option>
+          <option value="M">M (15% Recovery)</option>
+          <option value="Q">Q (25% Recovery)</option>
+          <option value="H">H (30% Recovery - Direkomendasikan jika ada logo)</option>
+        </select>
+      </div>
 
-        <div>
-          <label className="text-slate-400 font-medium block mb-1">Error Correction</label>
-          <select
-            value={qrStyle.errorCorrectionLevel}
-            onChange={(e) => setQrStyle({ errorCorrectionLevel: e.target.value as 'L' | 'M' | 'Q' | 'H' })}
-            className="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-xl px-2.5 py-1.5 focus:outline-none"
-          >
-            <option value="L">L (7% Recovery)</option>
-            <option value="M">M (15% Recovery)</option>
-            <option value="Q">Q (25% Recovery)</option>
-            <option value="H">H (30% Recovery)</option>
-          </select>
-        </div>
+      {/* Logo Manager */}
+      <div className="pt-2 border-t border-slate-800">
+        <LogoManager />
       </div>
     </div>
   );
 };
+
