@@ -9,7 +9,7 @@ Built to run entirely in the user's browser with **zero backend dependencies**, 
 ## 🌟 Key Features
 
 ### 📷 1. Live Camera & Image File Scanner
-- **Real-Time Camera Scan**: Scans QR codes, Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF, Data Matrix, PDF 417.
+- **Camera Scan**: Starts only after the user presses Start, can be stopped at any time, and is released when leaving the Scanner page. Scans QR codes, Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF, Data Matrix, PDF 417.
 - **Image File Reader**: Drag & drop or upload image files (PNG, JPG, WEBP) to decode codes offline.
 - **Batch Scanning Mode**: Continuous back-to-back scanning with session tracking.
 - **Session Management**: Group scan logs by custom named contexts (e.g. *"Inventory Week 12"*).
@@ -28,12 +28,13 @@ Built to run entirely in the user's browser with **zero backend dependencies**, 
   - Barcodes (CODE128, EAN13, EAN8, UPC, CODE39, ITF, MSI, Pharmacode)
 - **Advanced Styling Engine**: Custom dot shapes, eye frame corners, foreground/background color gradients, center logo icon overlay, error correction levels (L, M, Q, H).
 - **Multi-Format Export**: PNG, SVG, JPG, PDF.
+- **Batch QR Generation**: Select a CSV column, preview values, and download up to 250 QR codes as a ZIP; processing stays in the browser.
 - **Reusable Templates**: Save custom generator configurations for quick loading.
 
 ### 📑 3. Log & Data Management
 - **IndexedDB via Dexie.js**: All data stored locally in client-side IndexedDB repositories.
 - **Indexed Search & Filter**: Search by text, format, session, or tags.
-- **Multi-Select Bulk Actions**: Bulk export (CSV, TXT, JSON, PDF), bulk delete, bulk tagging.
+- **Multi-Select Bulk Actions**: Bulk export (CSV, TXT, JSON, PDF), bulk delete, bulk tagging. CSV fields are quoted and protected against spreadsheet formula injection.
 - **Parsed Inspector View**: Detailed drawer inspecting extracted Wi-Fi, vCard, or URL parameters with one-click copy, share, and re-generate.
 - **Full Backup & Restore**: Export full application database to a JSON file and restore offline.
 
@@ -42,7 +43,7 @@ Built to run entirely in the user's browser with **zero backend dependencies**, 
 
 ### 🛠️ 5. Utility Tools
 - **Encoders & Decoders**: Base64, URL Encoding, Hexadecimal, Binary, HTML Entities.
-- **Encryption & Hashing**: Web Crypto API & CryptoJS for AES-256 encryption/decryption with password key; SHA-256, SHA-512, MD5 hash calculation.
+- **Encryption & Hashing**: Browser Web Crypto AES-256-GCM encryption with a per-message random salt and IV, and PBKDF2-SHA-256 key derivation (600,000 iterations); SHA-256, SHA-512, and MD5 (legacy compatibility only) hash calculation. Encrypted output uses the versioned `QRSAFE1` format.
 - **QR Compare Tool**: Side-by-side comparison of 2 scanned or generated codes with visual difference detection.
 
 ### ⌨️ 6. Desktop Shortcuts & Preferences
@@ -59,13 +60,13 @@ Built to run entirely in the user's browser with **zero backend dependencies**, 
 
 - **Frontend**: React 18 + TypeScript (Strict)
 - **Build Tool**: Vite
-- **Routing**: React Router (`HashRouter` for 100% GitHub Pages deep link & refresh stability)
+- **Routing**: React Router 7 (`HashRouter` for GitHub Pages deep link & refresh stability)
 - **State Management**: Zustand
 - **Database**: Dexie.js (IndexedDB Repositories)
-- **Forms & Validation**: React Hook Form + Zod
-- **Styling**: Tailwind CSS + Framer Motion + Material 3 Glassmorphic Design
+- **Styling**: Tailwind CSS + Framer Motion with solid, high-contrast surfaces and responsive navigation
 - **Scanning**: `html5-qrcode` & native Canvas decoders
 - **Generation**: `qr-code-styling` & `jsbarcode`
+- **Exports**: `fflate` for ZIP archives and `jsPDF` for PDF output
 - **PWA**: `vite-plugin-pwa` with Workbox Service Worker asset caching
 
 ---

@@ -23,21 +23,24 @@ export const ContentTypeForm: React.FC = () => {
   ];
 
   // Specific state builders for complex types
-  const [wifiSsid, setWifiSsid] = React.useState('MyHomeWiFi');
-  const [wifiPass, setWifiPass] = React.useState('SecretPassword123');
+  const [wifiSsid, setWifiSsid] = React.useState('');
+  const [wifiPass, setWifiPass] = React.useState('');
   const [wifiEnc, setWifiEnc] = React.useState('WPA');
 
-  const [vFirstName, setVFirstName] = React.useState('John');
-  const [vLastName, setVLastName] = React.useState('Doe');
-  const [vOrg, setVOrg] = React.useState('TechCorp');
-  const [vPhone, setVPhone] = React.useState('+1234567890');
-  const [vEmail, setVEmail] = React.useState('john@example.com');
+  const [vFirstName, setVFirstName] = React.useState('');
+  const [vLastName, setVLastName] = React.useState('');
+  const [vOrg, setVOrg] = React.useState('');
+  const [vPhone, setVPhone] = React.useState('');
+  const [vEmail, setVEmail] = React.useState('');
 
   useEffect(() => {
     if (contentType === 'WIFI') {
-      setRawContent(`WIFI:S:${wifiSsid};T:${wifiEnc};P:${wifiPass};;`);
+      setRawContent(wifiSsid ? `WIFI:S:${wifiSsid};T:${wifiEnc};P:${wifiPass};;` : '');
     } else if (contentType === 'VCARD') {
-      setRawContent(`BEGIN:VCARD\nVERSION:3.0\nN:${vLastName};${vFirstName}\nFN:${vFirstName} ${vLastName}\nORG:${vOrg}\nTEL:${vPhone}\nEMAIL:${vEmail}\nEND:VCARD`);
+      const hasContactDetails = vFirstName || vLastName || vOrg || vPhone || vEmail;
+      setRawContent(hasContactDetails
+        ? `BEGIN:VCARD\nVERSION:3.0\nN:${vLastName};${vFirstName}\nFN:${vFirstName} ${vLastName}\nORG:${vOrg}\nTEL:${vPhone}\nEMAIL:${vEmail}\nEND:VCARD`
+        : '');
     }
   }, [contentType, wifiSsid, wifiPass, wifiEnc, vFirstName, vLastName, vOrg, vPhone, vEmail, setRawContent]);
 
@@ -100,10 +103,11 @@ export const ContentTypeForm: React.FC = () => {
                 className="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-cyan-500"
               />
               <input
-                type="text"
+                type="password"
                 placeholder="Password"
                 value={wifiPass}
                 onChange={(e) => setWifiPass(e.target.value)}
+                autoComplete="new-password"
                 className="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-cyan-500"
               />
               <select

@@ -109,19 +109,25 @@ export const DashboardPage: React.FC = () => {
             <span>Scan Sessions Breakdown</span>
           </div>
 
-          <div className="space-y-2.5">
-            {sessions.map((s) => (
-              <div key={s.id || s.name} className="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 flex items-center justify-between text-xs">
-                <div>
-                  <span className="font-semibold text-slate-200 block">{s.name}</span>
-                  <span className="text-[10px] text-slate-500">{new Date(s.createdAt).toLocaleDateString()}</span>
+          {sessions.length === 0 ? (
+            <p className="rounded-2xl border border-dashed border-slate-700 px-4 py-8 text-center text-sm text-slate-400">
+              No scan sessions yet. Create one from the Scanner page to group related scans.
+            </p>
+          ) : (
+            <div className="space-y-2.5">
+              {sessions.map((s) => (
+                <div key={s.id || s.name} className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-3 text-xs">
+                  <div>
+                    <span className="block font-semibold text-slate-200">{s.name}</span>
+                    <span className="text-[10px] text-slate-500">{new Date(s.createdAt).toLocaleDateString()}</span>
+                  </div>
+                  <span className="rounded-lg border border-cyan-500/20 bg-cyan-500/10 px-2.5 py-1 font-bold text-cyan-400">
+                    {s.scanCount} scans
+                  </span>
                 </div>
-                <span className="px-2.5 py-1 bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 rounded-lg font-bold">
-                  {s.scanCount} scans
-                </span>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>

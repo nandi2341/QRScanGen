@@ -50,13 +50,15 @@ const defaultBarcodeStyle: BarcodeStyleConfig = {
 
 export const useGeneratorStore = create<GeneratorStore>((set, get) => ({
   contentType: 'URL',
-  rawContent: 'https://github.com',
+  rawContent: '',
   qrStyle: defaultQrStyle,
   barcodeStyle: defaultBarcodeStyle,
   templates: [],
   history: [],
 
-  setContentType: (contentType) => set({ contentType }),
+  setContentType: (contentType) => set(state => contentType === state.contentType
+    ? state
+    : { contentType, rawContent: '' }),
   setRawContent: (rawContent) => set({ rawContent }),
   setQrStyle: (style) => set(state => ({ qrStyle: { ...state.qrStyle, ...style } })),
   setBarcodeStyle: (style) => set(state => ({ barcodeStyle: { ...state.barcodeStyle, ...style } })),

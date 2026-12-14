@@ -4,18 +4,25 @@ import { ScanLog } from '../../types/database';
 export class ExportFormattedService {
   static exportToCSV(logs: ScanLog[]): string {
     const headers = ['ID', 'Timestamp', 'Format', 'Parsed Type', 'Session', 'Tags', 'Content', 'Notes'];
+    const formatCell = (value: string | number): string => {
+      let text = String(value);
+      if (/^[\t\r\n=+\-@]/.test(text) || /^[\u0000-\u0020\uFEFF]+[=+\-@]/.test(text)) {
+        text = `'${text}`;
+      }
+      return `"${text.replace(/"/g, '""')}"`;
+    };
     const rows = logs.map(l => [
-      l.id || '',
-      new Date(l.timestamp).toISOString(),
-      l.format,
-      l.parsedType,
-      l.sessionName || '',
-      (l.tags || []).join(';'),
-      `"${l.rawContent.replace(/"/g, '""')}"`,
-      `"${(l.notes || '').replace(/"/g, '""')}"`
+      formatCell(l.id || ''),
+      formatCell(new Date(l.timestamp).toISOString()),
+      formatCell(l.format),
+      formatCell(l.parsedType),
+      formatCell(l.sessionName || ''),
+      formatCell((l.tags || []).join(';')),
+      formatCell(l.rawContent),
+      formatCell(l.notes || '')
     ]);
 
-    return [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+    return [headers.map(formatCell).join(','), ...rows.map(r => r.join(','))].join('\r\n');
   }
 
   static exportToTXT(logs: ScanLog[]): string {
